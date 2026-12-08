@@ -486,10 +486,21 @@
     const body = $('#itemsBody');
     body.innerHTML = (items || []).map((it, i) => `
       <div class="item-row" data-index="${i}">
-        <input class="item-desc" data-k="desc" type="text" value="${esc(it.desc || '')}" placeholder="Item or charge description">
-        <input class="item-size ${uniform ? '' : 'hide'}" data-k="size" type="text" value="${esc(it.size || '')}" placeholder="Size">
-        <input class="item-qty" data-k="qty" type="number" min="0" step="1" value="${Number(it.qty) || 0}" aria-label="Quantity">
-        <input class="item-rate" data-k="rate" type="number" min="0" step="any" value="${Number(it.rate) || 0}" aria-label="Unit price">
+        <div class="ifield if-desc">
+          <input class="item-desc" data-k="desc" type="text" value="${esc(it.desc || '')}" placeholder="Item or charge description" aria-label="Description">
+        </div>
+        <div class="ifield if-size ${uniform ? '' : 'hide'}">
+          <span class="if-lab">Size</span>
+          <input class="item-size ${uniform ? '' : 'hide'}" data-k="size" type="text" value="${esc(it.size || '')}" placeholder="Size" aria-label="Size">
+        </div>
+        <div class="ifield if-qty">
+          <span class="if-lab">Qty</span>
+          <input class="item-qty" data-k="qty" type="number" min="0" step="1" value="${Number(it.qty) || 0}" aria-label="Quantity">
+        </div>
+        <div class="ifield if-rate">
+          <span class="if-lab">Price</span>
+          <input class="item-rate" data-k="rate" type="number" min="0" step="any" value="${Number(it.rate) || 0}" aria-label="Unit price">
+        </div>
         <div class="item-amount">${fmtMoney((Number(it.qty) || 0) * (Number(it.rate) || 0), db.settings)}</div>
         <button type="button" class="item-del" data-del="${i}" title="Remove line" aria-label="Remove line">×</button>
       </div>

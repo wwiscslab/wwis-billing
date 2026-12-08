@@ -454,6 +454,8 @@ fieldset legend small { font-family: var(--font); font-size: 11.5px; font-weight
 .items-head { font-size: 10px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); padding: 0 2px 6px; }
 .items-head .size-col.hide, .item-row .size-cell.hide { display: none; }
 .item-row .item-size.hide { display: none; }
+.ifield { display: contents; }
+.if-lab { display: none; }
 .item-row { padding: 5px 0; border-bottom: 1px dashed #eef2f7; }
 .item-row .item-desc, .item-row .item-size, .item-row .item-qty, .item-row .item-rate {
   width: 100%; border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; font-size: 12.5px; background: var(--surface);
@@ -733,16 +735,24 @@ fieldset legend small { font-family: var(--font); font-size: 11.5px; font-weight
   .form-grid .span-2 { grid-column: auto; }
   .items-head { display: none; }
   .item-row, .bill-type-uniform .item-row {
-    grid-template-columns: 1fr 1fr 32px; gap: 6px;
-    padding: 9px 0; border-bottom: 1px solid #eef2f7;
+    grid-template-columns: 1fr 1fr 32px; gap: 8px;
+    padding: 10px 0; border-bottom: 1px solid #eef2f7;
   }
-  .item-row .item-desc { grid-column: 1 / -1; }
-  .item-row .item-size { grid-column: 1; }
-  .item-row .item-qty { grid-column: 2; text-align: left; }
-  .item-row .item-rate { grid-column: 1; }
-  .item-amount { grid-column: 2; text-align: right; }
-  .item-row .size-cell.hide { display: none; }
-  .item-del { grid-column: 3; grid-row: 1; justify-self: end; }
+  .ifield { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+  .if-lab {
+    display: block; font-size: 9px; font-weight: 700; letter-spacing: .07em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .if-desc { grid-column: 1 / -1; }
+  .if-size { grid-column: 1; }
+  .if-qty { grid-column: 1; }
+  .if-rate { grid-column: 2; }
+  .item-amount { grid-column: 2; align-self: end; padding-bottom: 8px; }
+  .bill-type-uniform .if-qty { grid-column: 2; }
+  .bill-type-uniform .if-rate { grid-column: 1; }
+  .if-size.hide { display: none; }
+  .item-row .item-qty { text-align: left; }
+  .item-del { grid-column: 3; grid-row: 1; justify-self: end; align-self: start; }
   .item-amount::before { content: "Amount "; font-weight: 500; color: var(--muted); font-size: 10px; }
   .bill-sheet { font-size: 11px; }
   .sheet-inner { padding: 16px 15px 14px; }
@@ -2451,10 +2461,21 @@ fieldset legend small { font-family: var(--font); font-size: 11.5px; font-weight
     const body = $('#itemsBody');
     body.innerHTML = (items || []).map((it, i) => `
       <div class="item-row" data-index="${i}">
-        <input class="item-desc" data-k="desc" type="text" value="${esc(it.desc || '')}" placeholder="Item or charge description">
-        <input class="item-size ${uniform ? '' : 'hide'}" data-k="size" type="text" value="${esc(it.size || '')}" placeholder="Size">
-        <input class="item-qty" data-k="qty" type="number" min="0" step="1" value="${Number(it.qty) || 0}" aria-label="Quantity">
-        <input class="item-rate" data-k="rate" type="number" min="0" step="any" value="${Number(it.rate) || 0}" aria-label="Unit price">
+        <div class="ifield if-desc">
+          <input class="item-desc" data-k="desc" type="text" value="${esc(it.desc || '')}" placeholder="Item or charge description" aria-label="Description">
+        </div>
+        <div class="ifield if-size ${uniform ? '' : 'hide'}">
+          <span class="if-lab">Size</span>
+          <input class="item-size ${uniform ? '' : 'hide'}" data-k="size" type="text" value="${esc(it.size || '')}" placeholder="Size" aria-label="Size">
+        </div>
+        <div class="ifield if-qty">
+          <span class="if-lab">Qty</span>
+          <input class="item-qty" data-k="qty" type="number" min="0" step="1" value="${Number(it.qty) || 0}" aria-label="Quantity">
+        </div>
+        <div class="ifield if-rate">
+          <span class="if-lab">Price</span>
+          <input class="item-rate" data-k="rate" type="number" min="0" step="any" value="${Number(it.rate) || 0}" aria-label="Unit price">
+        </div>
         <div class="item-amount">${fmtMoney((Number(it.qty) || 0) * (Number(it.rate) || 0), db.settings)}</div>
         <button type="button" class="item-del" data-del="${i}" title="Remove line" aria-label="Remove line">×</button>
       </div>
