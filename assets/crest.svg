@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Wisdom Wealth International School crest">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#173e6b"/>
+      <stop offset="1" stop-color="#0a1f38"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0d488"/>
+      <stop offset="1" stop-color="#c9a227"/>
+    </linearGradient>
+  </defs>
+  <path d="M60 4 108 18v36c0 30-20 52-48 62C32 106 12 84 12 54V18Z" fill="url(#shield)" stroke="url(#gold)" stroke-width="4"/>
+  <path d="M60 13 99 24v30c0 25-16 44-39 53-23-9-39-28-39-53V24Z" fill="none" stroke="#c9a227" stroke-opacity=".45" stroke-width="1.4"/>
+  <circle cx="60" cy="45" r="13" fill="none" stroke="url(#gold)" stroke-width="2.2"/>
+  <path d="M60 33v-6M47 45h-6M79 45h-6M60 57v-5M51 36l-4-4M69 36l4-4" stroke="#e9c96a" stroke-width="2" stroke-linecap="round"/>
+  <path d="M60 40v10M56 45h8" stroke="#f5e3ab" stroke-width="2" stroke-linecap="round"/>
+  <path d="M34 70c8-4 18-4 26 1 8-5 18-5 26-1v14c-8-4-18-4-26 1-8-5-18-5-26-1Z" fill="#f5e3ab"/>
+  <path d="M60 71v14" stroke="#b9932a" stroke-width="2"/>
+  <path d="M34 70c8-4 18-4 26 1 8-5 18-5 26-1" fill="none" stroke="#c9a227" stroke-width="1.4"/>
+  <path d="M44 96h32" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+</svg>

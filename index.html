@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d2440">
+  <title>Wisdom Wealth International School — Billing System</title>
+  <meta name="description" content="Billing system for Wisdom Wealth International School — school fees, bus fees and uniform bills, with WhatsApp delivery.">
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+  <!-- ===================== PRINT TARGET ===================== -->
+  <div id="printRoot" aria-hidden="true"></div>
+
+  <!-- ===================== PUBLIC SHARED BILL ===================== -->
+  <section id="publicView" class="public-view" hidden>
+    <header class="public-bar">
+      <div class="public-brand">
+        <img src="assets/crest.svg" alt="" class="crest" id="publicCrest">
+        <div>
+          <strong id="publicSchool">Wisdom Wealth International School</strong>
+          <span>Bill shared by the bursar’s office</span>
+        </div>
+      </div>
+      <div class="public-actions">
+        <button class="btn btn-ghost btn-sm" id="publicAppBtn">Billing app</button>
+        <button class="btn btn-primary btn-sm" id="publicPrintBtn">Print / Save PDF</button>
+      </div>
+    </header>
+    <main class="public-main">
+      <div id="publicBill"></div>
+      <p class="public-note">
+        This is a read-only copy of a bill issued by the school. Keep this link private —
+        anyone who has it can view the bill. If anything looks wrong, contact the bursar’s office.
+      </p>
+    </main>
+  </section>
+
+  <!-- ===================== LOGIN ===================== -->
+  <section id="loginView" class="login-view">
+    <div class="login-art">
+      <div class="login-brand">
+        <img src="assets/crest.svg" alt="" class="crest">
+        <div>
+          <p class="eyebrow">Est. 2012</p>
+          <h1>Wisdom Wealth<br>International School</h1>
+          <p class="motto">Knowledge · Integrity · Excellence</p>
+        </div>
+      </div>
+      <ul class="login-points">
+        <li><span>01</span> School, bus and uniform fee bills</li>
+        <li><span>02</span> Editable bill templates &amp; instant totals</li>
+        <li><span>03</span> Send bills straight to parents on WhatsApp</li>
+      </ul>
+      <p class="login-foot">Billing System · v1.0</p>
+    </div>
+
+    <div class="login-panel">
+      <form id="loginForm" class="login-card" autocomplete="on" novalidate>
+        <img src="assets/crest.svg" alt="" class="crest crest-mobile">
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in with your staff account to continue.</p>
+
+        <label class="field">
+          <span>User ID</span>
+          <input id="loginUser" name="username" type="text" placeholder="e.g. admin" autocomplete="username" required>
+        </label>
+
+        <label class="field">
+          <span>Password</span>
+          <span class="pass-wrap">
+            <input id="loginPass" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+            <button type="button" class="pass-toggle" id="togglePass" aria-label="Show password">Show</button>
+          </span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="rememberUser"> <span>Remember my user ID</span>
+        </label>
+
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+
+        <button class="btn btn-primary btn-block" type="submit" id="loginBtn">Sign in</button>
+
+        <div class="demo-hint" id="demoHint">
+          <strong>First time here?</strong>
+          <span>Default sign-in — User ID: <code>admin</code> · Password: <code>WWIS@2026</code></span>
+        </div>
+        <p class="login-legal">Wisdom Wealth International School · Bursar's Office</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== APP ===================== -->
+  <div id="appView" class="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/crest.svg" alt="" class="crest">
+        <div class="brand-text">
+          <strong>Wisdom Wealth</strong>
+          <span>International School</span>
+        </div>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="Close menu">✕</button>
+      </div>
+
+      <nav class="nav" id="mainNav">
+        <button class="nav-item is-active" data-view="dashboard">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V21a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg>
+          Dashboard
+        </button>
+        <p class="nav-label">Create a bill</p>
+        <button class="nav-item" data-view="bill" data-type="school">
+          <svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm6 12v-6h6v6M7 9h.01M12 9h.01M17 9h.01"/></svg>
+          School Fee
+        </button>
+        <button class="nav-item" data-view="bill" data-type="bus">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm0 6h17M7 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM5 16h14"/></svg>
+          Bus Fee
+        </button>
+        <button class="nav-item" data-view="bill" data-type="uniform">
+          <svg viewBox="0 0 24 24"><path d="m9 3 3 2 3-2 5 3v4h-3v11H7V10H4V6Zm-2 7v-4l2-1.2 3 2 3-2L17 6v4M9 14h6"/></svg>
+          Uniform Fee
+        </button>
+        <p class="nav-label">Manage</p>
+        <button class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4Zm3 5h10M7 12h10M7 15h6"/></svg>
+          Bills &amp; Records
+        </button>
+        <button class="nav-item" data-view="whatsapp">
+          <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9 8.5c0 3.5 2.8 6.3 6.3 6.3M9.2 11.6l1.6-1.2 1.3 1.6"/></svg>
+          WhatsApp
+        </button>
+        <button class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="m19.4 13.4 1.3 1a1 1 0 0 1 .2 1.3l-1.9 3.3a1 1 0 0 1-1.2.4l-1.6-.6a7 7 0 0 1-1.5.9l-.3 1.7a1 1 0 0 1-1 .8h-2.8a1 1 0 0 1-1-.8l-.3-1.7a7 7 0 0 1-1.5-.9l-1.6.6a1 1 0 0 1-1.2-.4L3.1 15.7a1 1 0 0 1 .2-1.3l1.3-1a7 7 0 0 1 0-1.8l-1.3-1a1 1 0 0 1-.2-1.3L5 6a1 1 0 0 1 1.2-.4l1.6.6a7 7 0 0 1 1.5-.9l.3-1.7a1 1 0 0 1 1-.8h2.8a1 1 0 0 1 1 .8l.3 1.7a7 7 0 0 1 1.5.9l1.6-.6a1 1 0 0 1 1.2.4l1.9 3.3a1 1 0 0 1-.2 1.3l-1.3 1a7 7 0 0 1 0 1.8Z"/></svg>
+          Settings
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="user-chip">
+          <span class="avatar" id="userAvatar">A</span>
+          <span class="user-meta">
+            <strong id="userName">Administrator</strong>
+            <small id="userRole">Bursar</small>
+          </span>
+        </div>
+        <button class="btn btn-ghost btn-sm btn-block" id="logoutBtn">Sign out</button>
+      </div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h2 id="pageTitle">Dashboard</h2>
+          <p id="pageSubtitle">Overview of billing at Wisdom Wealth International School</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="date-chip" id="todayChip"></span>
+          <button class="btn btn-primary btn-sm" id="quickNew">+ New bill</button>
+        </div>
+      </header>
+
+      <main class="views" id="views">
+
+        <!-- ============ DASHBOARD ============ -->
+        <section class="view" data-view="dashboard">
+          <div class="hero">
+            <div>
+              <p class="eyebrow" id="greeting">Good day</p>
+              <h1>Billing made simple.</h1>
+              <p>Pick a bill type to start, edit the template, then send it to the parent on WhatsApp.</p>
+            </div>
+            <img src="assets/crest.svg" alt="" class="hero-crest">
+          </div>
+
+          <div class="type-grid">
+            <button class="type-card type-school" data-open-type="school">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 9 12 3l9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Zm6 12v-6h6v6M7 9h.01M12 9h.01M17 9h.01"/></svg>
+              </span>
+              <span class="type-body">
+                <strong>School Fee</strong>
+                <small>Tuition and termly school charges</small>
+              </span>
+              <span class="type-go">Create bill →</span>
+            </button>
+
+            <button class="type-card type-bus" data-open-type="bus">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm0 6h17M7 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm10 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3ZM5 16h14"/></svg>
+              </span>
+              <span class="type-body">
+                <strong>Bus Fee</strong>
+                <small>Transport charges by route and term</small>
+              </span>
+              <span class="type-go">Create bill →</span>
+            </button>
+
+            <button class="type-card type-uniform" data-open-type="uniform">
+              <span class="type-icon">
+                <svg viewBox="0 0 24 24"><path d="m9 3 3 2 3-2 5 3v4h-3v11H7V10H4V6Zm-2 7v-4l2-1.2 3 2 3-2L17 6v4M9 14h6"/></svg>
+              </span>
+              <span class="type-body">
+                <strong>Uniform Fee</strong>
+                <small>Uniform items, sizes and quantities</small>
+              </span>
+              <span class="type-go">Create bill →</span>
+            </button>
+          </div>
+
+          <div class="stat-grid" id="statGrid"></div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recent bills</h3>
+                <p>Latest bills raised by the bursar's office.</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" data-go="history">View all</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table" id="recentTable">
+                <thead>
+                  <tr><th>Bill</th><th>Student</th><th>Type</th><th class="num">Total</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="empty-note" id="recentEmpty" hidden>No bills yet. Use one of the three cards above to create your first bill.</p>
+          </div>
+        </section>
+
+        <!-- ============ BILL EDITOR ============ -->
+        <section class="view" data-view="bill" hidden>
+          <div class="bill-layout">
+            <div class="panel form-panel">
+              <div class="panel-head">
+                <div>
+                  <h3 id="billHeading">School Fee bill</h3>
+                  <p id="billSubheading">Fill in the bill template. All fields stay editable.</p>
+                </div>
+                <span class="badge badge-soft" id="billNumberBadge">New</span>
+              </div>
+
+              <form id="billForm" autocomplete="off" novalidate>
+                <input type="hidden" id="f_id">
+                <input type="hidden" id="f_type" value="school">
+
+                <fieldset>
+                  <legend>Student details</legend>
+                  <div class="form-grid">
+                    <label class="field span-2">
+                      <span>Student full name <i>*</i></span>
+                      <input id="f_studentName" type="text" placeholder="e.g. Amina Nakato" required>
+                    </label>
+                    <label class="field">
+                      <span>Admission number</span>
+                      <input id="f_admissionNo" type="text" placeholder="e.g. WWIS/2026/014">
+                    </label>
+                    <label class="field">
+                      <span>Class / Grade <i>*</i></span>
+                      <input id="f_grade" type="text" list="gradeList" placeholder="e.g. Grade 5" required>
+                      <datalist id="gradeList"></datalist>
+                    </label>
+                    <label class="field">
+                      <span>Academic term</span>
+                      <select id="f_term"></select>
+                    </label>
+                    <label class="field">
+                      <span>Month</span>
+                      <select id="f_month"></select>
+                    </label>
+                    <label class="field">
+                      <span>Bill date</span>
+                      <input id="f_date" type="date">
+                    </label>
+                    <label class="field">
+                      <span>Payment due date</span>
+                      <input id="f_dueDate" type="date">
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset id="busFields" hidden>
+                  <legend>Transport details</legend>
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>Bus route</span>
+                      <input id="f_route" type="text" placeholder="e.g. Route A — Kampala Road">
+                    </label>
+                    <label class="field">
+                      <span>Pick-up / drop point</span>
+                      <input id="f_stop" type="text" placeholder="e.g. Kabalagala Stage">
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Bill items <small id="itemsHint">Add each charge on its own line.</small></legend>
+                  <div class="items-head" id="itemsHead">
+                    <span>Description</span><span class="size-col">Size</span><span class="qty-col">Qty</span><span class="rate-col">Unit price</span><span class="amt-col">Amount</span><span></span>
+                  </div>
+                  <div id="itemsBody"></div>
+                  <button type="button" class="btn btn-ghost btn-sm add-row" id="addItemBtn">+ Add item</button>
+                  <div class="items-total-note" id="itemsTotalNote"></div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Adjustments &amp; payment</legend>
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>Discount / waiver</span>
+                      <input id="f_discount" type="number" min="0" step="any" value="0">
+                    </label>
+                    <label class="field">
+                      <span>Amount already paid</span>
+                      <input id="f_paid" type="number" min="0" step="any" value="0">
+                    </label>
+                    <label class="field">
+                      <span>Payment method</span>
+                      <select id="f_method">
+                        <option>Cash</option>
+                        <option>Mobile Money</option>
+                        <option>Bank transfer</option>
+                        <option>Card</option>
+                        <option>Cheque</option>
+                      </select>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <fieldset>
+                  <legend>Parent &amp; notes</legend>
+                  <div class="form-grid">
+                    <label class="field">
+                      <span>Parent / guardian name</span>
+                      <input id="f_parentName" type="text" placeholder="e.g. Mr. John Nakato">
+                    </label>
+                    <label class="field">
+                      <span>Parent WhatsApp number</span>
+                      <input id="f_parentPhone" type="tel" placeholder="e.g. +256 772 123 456">
+                    </label>
+                    <label class="field span-2">
+                      <span>Note on the bill <small>(optional)</small></span>
+                      <textarea id="f_notes" rows="2" placeholder="e.g. Please pay before the closing date to avoid a late fee."></textarea>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <p class="form-error" id="billError" role="alert" hidden></p>
+
+                <div class="form-actions">
+                  <button type="button" class="btn btn-primary" id="saveBillBtn">Save bill</button>
+                  <button type="button" class="btn btn-ghost" id="printBillBtn">Print / PDF</button>
+                  <button type="button" class="btn btn-whatsapp" id="waBillBtn">
+                    <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.2-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+                    Send on WhatsApp
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="sendLinkBtn">Send bill link</button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="resetBillBtn">Clear template</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="preview-panel">
+              <div class="preview-toolbar">
+                <span class="live-dot"></span> Live bill preview
+                <button class="btn btn-ghost btn-xs" id="copyLinkBtn">Copy parent link</button>
+                <button class="btn btn-ghost btn-xs" id="copyMsgBtn">Copy WhatsApp text</button>
+              </div>
+              <div id="billPreview"></div>
+              <p class="preview-note">The preview updates as you type. Use “Print / PDF” to save a copy, or send the bill details to the parent's WhatsApp.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ HISTORY ============ -->
+        <section class="view" data-view="history" hidden>
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Bills &amp; records</h3>
+                <p>Every bill saved on this computer. Open one to edit or send it again.</p>
+              </div>
+              <button class="btn btn-primary btn-sm" id="historyNewBtn">+ New bill</button>
+            </div>
+
+            <div class="filter-row">
+              <label class="search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input type="search" id="historySearch" placeholder="Search by student, bill no. or parent…">
+              </label>
+              <select id="historyType">
+                <option value="">All bill types</option>
+                <option value="school">School fee</option>
+                <option value="bus">Bus fee</option>
+                <option value="uniform">Uniform fee</option>
+              </select>
+              <select id="historyStatus">
+                <option value="">Any status</option>
+                <option value="Paid">Paid</option>
+                <option value="Part paid">Part paid</option>
+                <option value="Unpaid">Unpaid</option>
+              </select>
+            </div>
+
+            <div class="table-wrap">
+              <table class="data-table" id="historyTable">
+                <thead>
+                  <tr><th>Bill no.</th><th>Student</th><th>Type</th><th>Term / month</th><th class="num">Total</th><th class="num">Balance</th><th>Status</th><th class="actions-col">Actions</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="empty-note" id="historyEmpty" hidden>No bills match this search.</p>
+            <div class="table-foot">
+              <span id="historyCount">0 bills</span>
+              <span id="historySum"></span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ WHATSAPP ============ -->
+        <section class="view" data-view="whatsapp" hidden>
+          <div class="split-grid">
+            <div class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>WhatsApp message template</h3>
+                  <p>This is the message parents receive. Edit it once — every bill uses it.</p>
+                </div>
+              </div>
+              <label class="field">
+                <span>Default country code</span>
+                <input id="waCountry" type="text" placeholder="e.g. 256" maxlength="4" inputmode="numeric">
+                <small class="hint">Used when a parent's number is entered as 07xx… without a country code.</small>
+              </label>
+              <label class="field">
+                <span>Message template</span>
+                <textarea id="waTemplate" rows="16" spellcheck="false"></textarea>
+              </label>
+              <div class="placeholder-list" id="placeholderList"></div>
+              <div class="form-actions">
+                <button class="btn btn-primary btn-sm" id="saveWaBtn">Save template</button>
+                <button class="btn btn-ghost btn-sm" id="resetWaBtn">Restore default</button>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="panel">
+                <div class="panel-head">
+                  <div>
+                    <h3>Send a bill</h3>
+                    <p>Choose a saved bill and open WhatsApp with the message ready.</p>
+                  </div>
+                </div>
+                <label class="field">
+                  <span>Saved bill</span>
+                  <select id="waBillSelect"></select>
+                </label>
+                <pre class="wa-preview" id="waPreview" hidden></pre>
+                <div class="form-actions">
+                  <button class="btn btn-whatsapp btn-sm" id="waOpenBtn" disabled>Send on WhatsApp</button>
+                  <button class="btn btn-ghost btn-sm" id="waCopyBtn" disabled>Copy message</button>
+                </div>
+                <p class="hint">WhatsApp will open with the message pre-filled. Press send inside WhatsApp to deliver it — this keeps your account secure and works without any paid API.</p>
+              </div>
+
+              <div class="panel">
+                <div class="panel-head">
+                  <div><h3>Recent sends</h3><p>Bills you marked as sent on WhatsApp.</p></div>
+                  <button class="btn btn-ghost btn-xs" id="clearLogBtn">Clear log</button>
+                </div>
+                <ul class="send-log" id="sendLog"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ SETTINGS ============ -->
+        <section class="view" data-view="settings" hidden>
+          <div class="settings-grid">
+            <div class="panel">
+              <div class="panel-head"><div><h3>School profile</h3><p>Shown at the top of every bill.</p></div></div>
+              <div class="logo-row">
+                <div class="logo-preview" id="logoPreview"><img src="assets/crest.svg" alt="School logo"></div>
+                <div>
+                  <label class="btn btn-ghost btn-sm" for="logoInput">Upload logo</label>
+                  <input type="file" id="logoInput" accept="image/png,image/jpeg,image/svg+xml,image/webp" hidden>
+                  <button class="btn btn-ghost btn-sm" id="removeLogoBtn" type="button">Use default crest</button>
+                  <p class="hint">PNG, JPG or SVG. A square logo works best.</p>
+                </div>
+              </div>
+              <div class="form-grid">
+                <label class="field span-2"><span>School name</span><input id="s_schoolName" type="text"></label>
+                <label class="field span-2"><span>Motto / tagline</span><input id="s_tagline" type="text"></label>
+                <label class="field span-2"><span>Address</span><input id="s_address" type="text"></label>
+                <label class="field"><span>Phone</span><input id="s_phone" type="text"></label>
+                <label class="field"><span>Email</span><input id="s_email" type="email"></label>
+                <label class="field"><span>Website</span><input id="s_website" type="text"></label>
+                <label class="field"><span>Signatory name</span><input id="s_signatory" type="text"></label>
+                <label class="field"><span>Signatory title</span><input id="s_signatoryTitle" type="text"></label>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h3>Billing preferences</h3><p>Currency, bill numbers and payment details.</p></div></div>
+              <div class="form-grid">
+                <label class="field"><span>Currency</span><select id="s_currency"></select></label>
+                <label class="field"><span>Currency symbol</span><input id="s_currencySymbol" type="text" maxlength="6"></label>
+                <label class="field"><span>Bill prefix</span><input id="s_billPrefix" type="text" maxlength="10"></label>
+                <label class="field"><span>Next bill number</span><input id="s_nextNumber" type="number" min="1" step="1"></label>
+              </div>
+              <div class="form-grid">
+                <label class="field span-2"><span>Terms (comma separated)</span><input id="s_terms" type="text"></label>
+                <label class="field span-2"><span>Classes / grades (comma separated)</span><input id="s_classes" type="text"></label>
+                <label class="field span-2"><span>Bank / mobile money details on bill</span><textarea id="s_bank" rows="2"></textarea></label>
+                <label class="field span-2"><span>Footer note</span><textarea id="s_footer" rows="2"></textarea></label>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary btn-sm" id="saveSettingsBtn">Save settings</button>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h3>Security</h3><p>Change the password used to sign in.</p></div></div>
+              <form id="passwordForm" class="stack-sm">
+                <label class="field"><span>Current password</span><input id="pw_current" type="password" autocomplete="current-password"></label>
+                <label class="field"><span>New password</span><input id="pw_new" type="password" minlength="6" autocomplete="new-password"></label>
+                <label class="field"><span>Confirm new password</span><input id="pw_confirm" type="password" autocomplete="new-password"></label>
+                <p class="form-error" id="pwError" hidden></p>
+                <button class="btn btn-primary btn-sm" type="submit">Update password</button>
+              </form>
+            </div>
+
+            <div class="panel">
+              <div class="panel-head"><div><h3>Data &amp; backup</h3><p>Everything is stored on this computer only.</p></div></div>
+              <div class="backup-actions">
+                <button class="btn btn-ghost btn-sm" id="exportBtn">Export backup (.json)</button>
+                <label class="btn btn-ghost btn-sm" for="importInput">Import backup</label>
+                <input type="file" id="importInput" accept="application/json,.json" hidden>
+                <button class="btn btn-ghost btn-sm" id="demoBtn">Load demo bills</button>
+                <button class="btn btn-danger btn-sm" id="wipeBtn">Erase all data</button>
+              </div>
+              <p class="hint">Tip: export a backup at the end of each term and keep it in a safe place.</p>
+              <div class="about-school">
+                <img src="assets/crest.svg" alt="" width="34" height="34">
+                <p><strong>Wisdom Wealth International School</strong><br>Billing System · version 1.0 · works offline</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modalRoot"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Local / secret files
+.github-token
+*.token
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# Build / delivery artefacts
+*.zip
+.DS_Store
+Thumbs.db
