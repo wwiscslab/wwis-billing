@@ -1,5 +1,8 @@
 # Wisdom Wealth International School — Billing System
 
+**Live (hosted) copy: https://wwiscslab.github.io/wwis-billing/**
+Source code: https://github.com/wwiscslab/wwis-billing
+
 A complete, offline-first web app for the bursar's office. It creates three kinds of
 bills — **School Fee**, **Bus Fee** and **Uniform Fee** — lets you edit every detail on
 a live bill template, prints or saves PDFs, and sends the bill to a parent on WhatsApp.
